@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>फ्री YouTube कमाई-नुकसान ऑडिट</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 18px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      background: #ffffff; color: #0f172a;
+      max-width: 440px; width: 100%;
+      border-radius: 18px; padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block; background: #fee2e2; color: #b91c1c;
+      font-weight: 700; font-size: 13px; padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: 22px; line-height: 1.35; margin: 0 0 10px; }
+    p.sub { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 18px; }
+    .points {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 18px;
+      font-size: 14px; line-height: 1.6;
+    }
+    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 13px 14px; font-size: 15px;
+      border: 2px solid #cbd5e1; border-radius: 10px;
+      margin-bottom: 14px; outline: none;
+    }
+    input:focus { border-color: #16a34a; }
+    button {
+      width: 100%; padding: 15px; font-size: 16px; font-weight: 700;
+      background: #16a34a; color: #ffffff; border: none;
+      border-radius: 12px; cursor: pointer;
+    }
+    button:hover { background: #15803d; }
+    .note {
+      text-align: center; font-size: 12px; color: #64748b;
+      margin-top: 12px; line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">100% मुफ़्त YouTube चैनल हेल्थ चेक</div>
+    <h1>क्या आपकी पुरानी वीडियो से ग्राहक वापस लौट रहे हैं?</h1>
+    <p class="sub">
+      अपना YouTube चैनल लिंक डालें और जानें कि आपके डिस्क्रिप्शन में कौन-से लिंक बंद पड़े हैं और कितने खरीदार कमेंट्स बिना जवाब छूट गए हैं।
+    </p>
+
+    <div class="points">
+      ✅ <b>चेक 1:</b> बंद या Error देने वाले ऑर्डर/WhatsApp/वेबसाइट लिंक<br />
+      ✅ <b>चेक 2:</b> बिना जवाब छूटे असली खरीदार कमेंट्स ("Price / Number?")<br />
+      ✅ <b>नतीजा:</b> सीधा आपके WhatsApp पर सैंपल प्रूफ़
+    </div>
+
+    <label for="channel">आपका YouTube चैनल लिंक या @Handle</label>
+    <input type="text" id="channel" placeholder="उदाहरण: https://youtube.com/@आपकाचैनल" />
+
+    <label for="name">आपका नाम या बिज़नेस का नाम (वैकल्पिक)</label>
+    <input type="text" id="name" placeholder="जैसे: शर्मा सोलर / डॉ. मेहता क्लिनिक" />
+
+    <button onclick="sendToWhatsApp()">मुफ़्त ऑडिट सैंपल WhatsApp पर पाएं</button>
+
+    <div class="note">
+      कोई पासवर्ड या चैनल लॉगिन नहीं चाहिए — केवल पब्लिक चैनल जांच।
+    </div>
+  </div>
+
+  <script>
+    function sendToWhatsApp() {
+      // नीचे सिर्फ़ अपना WhatsApp नंबर डालें (91 के साथ, बिना + के)
+      const myWhatsAppNumber = "917016523387";
+
+      const ch = document.getElementById("channel").value.trim();
+      const nm = document.getElementById("name").value.trim();
+
+      if (!ch) {
+        alert("कृपया पहले अपना YouTube चैनल लिंक या @handle डालें।");
+        return;
+      }
+
+      let msg = "नमस्ते, मुझे अपने YouTube चैनल का फ्री टूटे-लिंक और छूटे ग्राहक कमेंट्स ऑडिट चेक करवाना है।\n\n";
+      msg += "चैनल लिंक: " + ch;
+      if (nm) {
+        msg += "\nनाम/बिज़नेस: " + nm;
+      }
+
+      const url = "https://wa.me/" + myWhatsAppNumber + "?text=" + encodeURIComponent(msg);
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>
