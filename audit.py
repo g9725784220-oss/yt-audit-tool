@@ -23,6 +23,9 @@ except Exception:
     HAS_PDF_LIB = False
 
 
+DEFAULT_UPI = "9725784220@ptaxis"
+DEFAULT_WHATSAPP = "+91 7016523387"
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -32,7 +35,6 @@ HEADERS = {
     "Accept-Language": "en-US,en;q=0.9,hi;q=0.8",
 }
 
-# जिन सोशल साइट्स पर बॉट चेक गलत 403/एरर देता है, उन्हें टूटा लिंक न मानें
 SKIP_DOMAINS = (
     "youtube.com", "youtu.be", "instagram.com", "facebook.com",
     "fb.com", "fb.me", "twitter.com", "x.com", "linkedin.com",
@@ -65,17 +67,15 @@ def resolve_channel_id(raw_input):
     if not raw_input:
         return None, "Unknown Channel"
 
-    # अगर सीधा UC... Channel ID है
     direct_uc = re.search(r"(UC[a-zA-Z0-9_-]{22})", raw_input)
     if direct_uc and ("/channel/" in raw_input or raw_input.startswith("UC")):
         cid = direct_uc.group(1)
         return cid, cid
 
-    # URL ठीक करना
     if raw_input.startswith("@"):
         url = f"https://www.youtube.com/{raw_input}"
     elif not raw_input.startswith("http"):
-        if "youtube.com" in raw_input:
+        if "youtube.com" in raw_input or "youtu.be" in raw_input:
             url = "https://" + raw_input
         else:
             url = f"https://www.youtube.com/@{raw_input.lstrip('/')}"
@@ -250,7 +250,6 @@ def scan_missed_comments(videos):
     missed = []
     checked_videos = 0
 
-    # सबसे ज़्यादा व्यूज़ वाले टॉप 6 वीडियो की जांच (तेज़ और सुरक्षित)
     top_videos = sorted(videos, key=lambda x: x["views"], reverse=True)[:6]
 
     for v in top_videos:
@@ -299,8 +298,8 @@ def save_excel(filepath, channel_name, videos, broken_links, missed_comments):
     header_font = Font(color="FFFFFF", bold=True, size=11)
     hot_fill = PatternFill(start_color="FEE2E2", end_color="FEE2E2", fill_type="solid")
     warn_fill = PatternFill(start_color="FEF3C7", end_color="FEF3C7", fill_type="solid")
+    link_font = Font(color="1D4ED8", underline="single")
 
-    # Sheet 1: Summary
     ws1 = wb.active
     ws1.title = "Summary"
     summary_rows = [
@@ -310,6 +309,7 @@ def save_excel(filepath, channel_name, videos, broken_links, missed_comments):
         ["Videos Checked (Latest RSS)", len(videos)],
         ["Broken / Suspicious Links Found", len(broken_links)],
         ["Unanswered Buyer Comments Found", len(missed_comments)],
+        ["Prepared By (WhatsApp)", DEFAULT_WHATSAPP],
     ]
     for r_idx, row in enumerate(summary_rows, start=1):
         ws1.append(row)
@@ -320,7 +320,6 @@ def save_excel(filepath, channel_name, videos, broken_links, missed_comments):
     ws1.column_dimensions["A"].width = 34
     ws1.column_dimensions["B"].width = 45
 
-    # Sheet 2: Broken Links
     ws2 = wb.create_sheet("Broken_Links")
     headers2 = ["Status", "Video Title", "Views", "Problem Link", "Error Detail", "Video URL"]
     ws2.append(headers2)
@@ -329,21 +328,26 @@ def save_excel(filepath, channel_name, videos, broken_links, missed_comments):
         cell.font = header_font
 
     for item in broken_links:
+        u_clean = clean_excel_text(item["url"])
+        v_clean = clean_excel_text(item["video_url"])
         ws2.append([
             clean_excel_text(item["severity"]),
             clean_excel_text(item["video_title"]),
             item["views"],
-            clean_excel_text(item["url"]),
+            u_clean,
             clean_excel_text(item["detail"]),
-            clean_excel_text(item["video_url"]),
+            v_clean,
         ])
         row_num = ws2.max_row
         ws2[f"A{row_num}"].fill = hot_fill if "पक्का" in item["severity"] else warn_fill
+        ws2[f"D{row_num}"].hyperlink = u_clean
+        ws2[f"D{row_num}"].font = link_font
+        ws2[f"F{row_num}"].hyperlink = v_clean
+        ws2[f"F{row_num}"].font = link_font
 
     for col, width in [("A", 18), ("B", 38), ("C", 12), ("D", 42), ("E", 32), ("F", 38)]:
         ws2.column_dimensions[col].width = width
 
-    # Sheet 3: Missed Buyers
     ws3 = wb.create_sheet("Missed_Buyers")
     headers3 = ["Priority", "Video Title", "Buyer Name", "Time", "Comment Text", "Direct Clickable Link (&lc)", "Ready Reply", "Action Status"]
     ws3.append(headers3)
@@ -352,19 +356,22 @@ def save_excel(filepath, channel_name, videos, broken_links, missed_comments):
         cell.font = header_font
 
     for m in missed_comments:
+        d_link = clean_excel_text(m["direct_link"])
         ws3.append([
             clean_excel_text(m["priority"]),
             clean_excel_text(m["video_title"]),
             clean_excel_text(m["author"]),
             clean_excel_text(m["time"]),
             clean_excel_text(m["comment"]),
-            clean_excel_text(m["direct_link"]),
+            d_link,
             clean_excel_text(m["suggested_reply"]),
             "Pending",
         ])
         row_num = ws3.max_row
         ws3[f"A{row_num}"].fill = hot_fill if "HOT" in m["priority"] else warn_fill
         ws3[f"E{row_num}"].alignment = Alignment(wrap_text=True)
+        ws3[f"F{row_num}"].hyperlink = d_link
+        ws3[f"F{row_num}"].font = link_font
         ws3[f"G{row_num}"].alignment = Alignment(wrap_text=True)
 
     for col, width in [("A", 20), ("B", 32), ("C", 20), ("D", 14), ("E", 42), ("F", 46), ("G", 45), ("H", 14)]:
@@ -417,6 +424,7 @@ def save_html_and_pdf(html_path, pdf_path, channel_name, videos, broken_links, m
   table {{ width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }}
   th, td {{ border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }}
   th {{ background: #eff6ff; }}
+  .footer {{ margin-top: 24px; font-size: 12px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 10px; }}
 </style>
 </head>
 <body>
@@ -442,6 +450,10 @@ def save_html_and_pdf(html_path, pdf_path, channel_name, videos, broken_links, m
     <tr><th>प्राथमिकता</th><th>नाम</th><th>असली कमेंट</th><th>डायरेक्ट लिंक</th></tr>
     {comments_html}
   </table>
+
+  <div class="footer">
+    संपर्क व मासिक YouTube हेल्थ-चेक सपोर्ट (WhatsApp): <b>{DEFAULT_WHATSAPP}</b>
+  </div>
 </body>
 </html>
 """
@@ -494,7 +506,7 @@ def main():
 
     channel_input = os.environ.get("CHANNEL_URL", "").strip()
     price = os.environ.get("PRICE", "499").strip() or "499"
-    upi_id = os.environ.get("UPI_ID", "").strip()
+    upi_id = os.environ.get("UPI_ID", DEFAULT_UPI).strip() or DEFAULT_UPI
 
     if not channel_input:
         with open("output/1_TEASER_WHATSAPP.txt", "w", encoding="utf-8") as f:
