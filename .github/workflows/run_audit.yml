@@ -1,0 +1,51 @@
+name: Run YouTube Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_url:
+        description: "YouTube Channel Link ya @handle dalein"
+        required: true
+        type: string
+      price:
+        description: "Report Price (Rupees)"
+        required: false
+        default: "499"
+        type: string
+      upi_id:
+        description: "Apni UPI ID"
+        required: false
+        default: "9725784220@ptaxis"
+        type: string
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Fonts and Libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-core libpango-1.0-0 libpangoft2-1.0-0 libpangocairo-1.0-0 libcairo2 libffi-dev shared-mime-info
+          pip install --quiet requests openpyxl youtube-comment-downloader weasyprint
+
+      - name: Run YouTube Audit Engine
+        env:
+          CHANNEL_URL: ${{ inputs.channel_url }}
+          PRICE: ${{ inputs.price }}
+          UPI_ID: ${{ inputs.upi_id }}
+        run: python audit.py
+
+      - name: Upload Ready Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Audit-Report
+          path: output/
+          retention-days: 7
