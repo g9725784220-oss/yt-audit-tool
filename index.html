@@ -3,99 +3,931 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>फ्री YouTube कमाई-नुकसान ऑडिट</title>
+  <title>YouTube कमाई-नुकसान ऑडिट | 10 सेकंड में मुफ़्त सैंपल PDF</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --accent: #1d4ed8;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn-soft: #fffbeb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif; }
     body {
-      margin: 0; padding: 18px;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #ffffff; min-height: 100vh;
-      display: flex; align-items: center; justify-content: center;
+      margin: 0;
+      background: linear-gradient(160deg, #0b1120 0%, #1e293b 55%, #0f172a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
     }
+    .container { max-width: 560px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      color: #ffffff;
+      padding: 12px 6px 20px;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 25px;
+      line-height: 1.32;
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+    .hero h1 span { color: #4ade80; }
+    .hero p {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin: 0 auto 14px;
+      max-width: 490px;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .trust-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+    .trust-box b { display: block; font-size: 14px; color: #4ade80; margin-bottom: 2px; }
+
     .card {
-      background: #ffffff; color: #0f172a;
-      max-width: 440px; width: 100%;
-      border-radius: 18px; padding: 24px 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.38);
+      margin-bottom: 16px;
     }
-    .badge {
-      display: inline-block; background: #fee2e2; color: #b91c1c;
-      font-weight: 700; font-size: 13px; padding: 5px 12px;
-      border-radius: 999px; margin-bottom: 12px;
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: var(--text);
     }
-    h1 { font-size: 22px; line-height: 1.35; margin: 0 0 10px; }
-    p.sub { font-size: 14px; color: #475569; line-height: 1.5; margin: 0 0 18px; }
-    .points {
-      background: #f8fafc; border: 1px solid #e2e8f0;
-      border-radius: 12px; padding: 12px 14px; margin-bottom: 18px;
-      font-size: 14px; line-height: 1.6;
+    .card-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
     }
-    label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
     input {
-      width: 100%; padding: 13px 14px; font-size: 15px;
-      border: 2px solid #cbd5e1; border-radius: 10px;
-      margin-bottom: 14px; outline: none;
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 15px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      outline: none;
+      background: #f8fafc;
     }
-    input:focus { border-color: #16a34a; }
-    button {
-      width: 100%; padding: 15px; font-size: 16px; font-weight: 700;
-      background: #16a34a; color: #ffffff; border: none;
-      border-radius: 12px; cursor: pointer;
+    input:focus { border-color: var(--primary); background: #ffffff; }
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease;
     }
-    button:hover { background: #15803d; }
-    .note {
-      text-align: center; font-size: 12px; color: #64748b;
-      margin-top: 12px; line-height: 1.4;
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-green { background: var(--primary); color: #ffffff; }
+    .btn-green:hover { background: var(--primary-dark); }
+    .btn-blue { background: var(--accent); color: #ffffff; }
+    .btn-dark { background: #0f172a; color: #ffffff; }
+    .btn-outline {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
     }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+    .logout-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .alert-ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 18px 10px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px dashed #94a3b8;
+      margin-top: 12px;
+    }
+    .loader.show { display: block; }
+    .spinner {
+      width: 34px; height: 34px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-box.danger { background: var(--danger-soft); border-color: #fecaca; }
+    .stat-num { font-size: 24px; font-weight: 800; color: #0f172a; }
+    .stat-box.danger .stat-num { color: var(--danger); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    .proof-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .proof-box h3 { font-size: 15px; margin: 0 0 10px; color: #1e3a8a; }
+    .proof-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .proof-item:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .tag-red { background: #fee2e2; color: #b91c1c; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+    .tag-green { background: #dcfce7; color: #166534; }
+
+    .pay-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .pay-card h3 { margin: 0 0 8px; font-size: 18px; color: #92400e; }
+    .pay-price {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 6px 0;
+    }
+    .qr-wrap {
+      background: #ffffff;
+      display: inline-block;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      margin: 10px 0;
+    }
+    .qr-wrap img { display: block; width: 190px; height: 190px; }
+    .upi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .copy-mini {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .unlocked-banner {
+      background: #f0fdf4;
+      border: 2px solid #22c55e;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .unlocked-banner h3 { margin: 0 0 6px; color: #166534; font-size: 17px; }
+    .unlocked-banner p { margin: 0 0 12px; color: #15803d; font-size: 13.5px; }
+
+    .history-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .history-item:hover { border-color: var(--accent); background: #eff6ff; }
+    .history-meta { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .hidden { display: none !important; }
+    .footer-help {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 13px;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+    .footer-help a { color: #4ade80; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge">100% मुफ़्त YouTube चैनल हेल्थ चेक</div>
-    <h1>क्या आपकी पुरानी वीडियो से ग्राहक वापस लौट रहे हैं?</h1>
-    <p class="sub">
-      अपना YouTube चैनल लिंक डालें और जानें कि आपके डिस्क्रिप्शन में कौन-से लिंक बंद पड़े हैं और कितने खरीदार कमेंट्स बिना जवाब छूट गए हैं।
-    </p>
-
-    <div class="points">
-      ✅ <b>चेक 1:</b> बंद या Error देने वाले ऑर्डर/WhatsApp/वेबसाइट लिंक<br />
-      ✅ <b>चेक 2:</b> बिना जवाब छूटे असली खरीदार कमेंट्स ("Price / Number?")<br />
-      ✅ <b>नतीजा:</b> सीधा आपके WhatsApp पर सैंपल प्रूफ़
+  <div class="container">
+    <div class="hero">
+      <div class="pill">🔥 YouTube कमाई-नुकसान स्मार्ट स्कैनर</div>
+      <h1>क्या आप अपने YouTube के <span>हर कमेंट</span> को पढ़ पाते हैं?</h1>
+      <p>
+        शायद हर हफ्ते आपके 10 से 20 तैयार ग्राहक <b>"Price / Number?"</b> पूछकर बिना जवाब के लौट रहे हैं और पुरानी वीडियो के ऑर्डर/WhatsApp लिंक बंद पड़े हैं। अपना चैनल लिंक डालें और <b>10 सेकंड में मुफ़्त सैंपल PDF</b> खुद देखें।
+      </p>
+      <div class="trust-strip">
+        <div class="trust-box"><b>100 वीडियो</b>गहरी पब्लिक जांच</div>
+        <div class="trust-box"><b>बंद लिंक अलर्ट</b>जो Studio न दिखाए</div>
+        <div class="trust-box"><b>सीधा &amp;lc लिंक</b>1 क्लिक में वही कमेंट</div>
+      </div>
     </div>
 
-    <label for="channel">आपका YouTube चैनल लिंक या @Handle</label>
-    <input type="text" id="channel" placeholder="उदाहरण: https://youtube.com/@आपकाचैनल" />
+    <!-- सेक्शन 1: लॉगिन कार्ड -->
+    <div id="loginSection" class="card">
+      <h2 class="card-title">1-क्लिक लॉगिन करें और मुफ़्त सैंपल PDF पाएं</h2>
+      <p class="card-sub">
+        अपना 10 अंकों का मोबाइल नंबर और कोई भी 4-अंक का PIN डालें। एक बार पेमेंट की गई आपकी फुल रिपोर्ट इसी नंबर से लॉगिन करने पर हमेशा के लिए डाउनलोड के लिए खुली रहेगी।
+      </p>
+      <div id="loginAlert" class="alert"></div>
 
-    <label for="name">आपका नाम या बिज़नेस का नाम (वैकल्पिक)</label>
-    <input type="text" id="name" placeholder="जैसे: शर्मा सोलर / डॉ. मेहता क्लिनिक" />
+      <label for="mobileInput">आपका मोबाइल नंबर (10 अंक)</label>
+      <input type="tel" id="mobileInput" maxlength="10" placeholder="उदाहरण: 9876543210" />
 
-    <button onclick="sendToWhatsApp()">मुफ़्त ऑडिट सैंपल WhatsApp पर पाएं</button>
+      <label for="pinInput">अपना 4-अंक का PIN बनाएं या डालें</label>
+      <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="उदाहरण: 1234" />
 
-    <div class="note">
-      कोई पासवर्ड या चैनल लॉगिन नहीं चाहिए — केवल पब्लिक चैनल जांच।
+      <button id="loginBtn" class="btn btn-green" onclick="handleLogin()">
+        आगे बढ़ें और मुफ़्त ऑडिट शुरू करें →
+      </button>
+    </div>
+
+    <!-- सेक्शन 2: डैशबोर्ड (लॉगिन के बाद) -->
+    <div id="dashboardSection" class="hidden">
+      <div class="card">
+        <div class="user-bar">
+          <div>📱 लॉगिन नंबर: <b id="loggedMobile"></b></div>
+          <button class="logout-btn" onclick="handleLogout()">लॉगआउट</button>
+        </div>
+
+        <h2 class="card-title">नया YouTube चैनल स्कैन करें</h2>
+        <p class="card-sub">
+          बिना किसी पासवर्ड या चैनल लॉगिन के — बस अपना YouTube चैनल लिंक, किसी वीडियो का लिंक या <b>@Handle</b> डालें।
+        </p>
+
+        <div id="dashAlert" class="alert"></div>
+
+        <label for="channelInput">YouTube चैनल लिंक या @Handle</label>
+        <input type="text" id="channelInput" placeholder="उदाहरण: https://youtube.com/@आपकाचैनल" />
+
+        <button id="auditBtn" class="btn btn-green" onclick="handleAudit()">
+          अभी मुफ़्त ऑडिट और सैंपल PDF निकालें →
+        </button>
+
+        <div id="auditLoader" class="loader">
+          <div class="spinner"></div>
+          <b>आपका चैनल स्कैन हो रहा है...</b><br />
+          <small style="color:#475569;">100 वीडियो के लिंक और खरीदार कमेंट्स जाँचे जा रहे हैं (10–20 सेकंड लग सकते हैं)</small>
+        </div>
+      </div>
+
+      <!-- सक्रिय रिपोर्ट व्यू -->
+      <div id="reportCard" class="card hidden"></div>
+
+      <!-- पुरानी रिपोर्ट्स लिस्ट -->
+      <div id="historyCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">आपकी सेव की गई रिपोर्ट्स</h2>
+          <button class="btn-outline" style="padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer;" onclick="refreshReports()">🔄 रिफ्रेश करें</button>
+        </div>
+        <p class="card-sub" style="margin-bottom:12px;">पेड रिपोर्ट्स यहाँ हमेशा के लिए अनलॉक रहेंगी — कभी भी दोबारा डाउनलोड करें।</p>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
+    <div class="footer-help">
+      कोई पासवर्ड नहीं लिया जाता — केवल 100% सुरक्षित पब्लिक चैनल जांच।<br />
+      सहायता के लिए WhatsApp करें: <a href="https://wa.me/917016523387" target="_blank">+91 7016523387</a>
     </div>
   </div>
 
   <script>
-    function sendToWhatsApp() {
-      const myWhatsAppNumber = "917016523387";
+    const API_BASE = "https://yt-audit-api.girish84220.workers.dev";
+    const SUPPORT_WHATSAPP = "917016523387";
 
-      const ch = document.getElementById("channel").value.trim();
-      const nm = document.getElementById("name").value.trim();
+    let state = {
+      mobile: "",
+      pin: "",
+      reports: [],
+      activeReportId: null,
+    };
 
-      if (!ch) {
-        alert("कृपया पहले अपना YouTube चैनल लिंक या @handle डालें।");
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showAlert(id, msg, type = "err") {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "alert show " + (type === "ok" ? "alert-ok" : type === "info" ? "alert-info" : "alert-err");
+      el.textContent = msg;
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      if (el) el.className = "alert";
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("yt_audit_user") || "null");
+        if (saved && saved.mobile && saved.pin) {
+          document.getElementById("mobileInput").value = saved.mobile;
+          document.getElementById("pinInput").value = saved.pin;
+          handleLogin(true);
+        }
+      } catch {}
+    });
+
+    async function handleLogin(isAuto = false) {
+      hideAlert("loginAlert");
+      const mobile = document.getElementById("mobileInput").value.replace(/\D/g, "").slice(-10);
+      const pin = document.getElementById("pinInput").value.trim();
+
+      if (mobile.length !== 10) {
+        if (!isAuto) showAlert("loginAlert", "कृपया सही 10 अंकों का मोबाइल नंबर डालें।");
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        if (!isAuto) showAlert("loginAlert", "कृपया 4 अंकों का PIN डालें (जैसे 1234)।");
         return;
       }
 
-      let msg = "नमस्ते, मुझे अपने YouTube चैनल का फ्री टूटे-लिंक और छूटे ग्राहक कमेंट्स ऑडिट चेक करवाना है।\n\n";
-      msg += "चैनल लिंक: " + ch;
-      if (nm) {
-        msg += "\nनाम/बिज़नेस: " + nm;
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "लॉगिन हो रहा है...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile, pin }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (!isAuto) showAlert("loginAlert", data.error || "लॉगिन नहीं हो सका।");
+          else localStorage.removeItem("yt_audit_user");
+          return;
+        }
+
+        state.mobile = data.mobile;
+        state.pin = pin;
+        state.reports = data.reports || [];
+        localStorage.setItem("yt_audit_user", JSON.stringify({ mobile: state.mobile, pin: state.pin }));
+
+        document.getElementById("loggedMobile").textContent = state.mobile;
+        document.getElementById("loginSection").classList.add("hidden");
+        document.getElementById("dashboardSection").classList.remove("hidden");
+
+        renderHistory();
+        if (state.reports.length > 0) {
+          selectReport(state.reports[0].reportId);
+        }
+      } catch {
+        if (!isAuto) showAlert("loginAlert", "इंटरनेट या सर्वर कनेक्शन में दिक्कत आई, कृपया फिर प्रयास करें।");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "आगे बढ़ें और मुफ़्त ऑडिट शुरू करें →";
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem("yt_audit_user");
+      state = { mobile: "", pin: "", reports: [], activeReportId: null };
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("reportCard").classList.add("hidden");
+      document.getElementById("historyCard").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
+      document.getElementById("pinInput").value = "";
+    }
+
+    async function handleAudit() {
+      hideAlert("dashAlert");
+      const channelUrl = document.getElementById("channelInput").value.trim();
+      if (!channelUrl) {
+        showAlert("dashAlert", "कृपया पहले अपना YouTube चैनल लिंक या @handle डालें।");
+        return;
       }
 
-      const url = "https://wa.me/" + myWhatsAppNumber + "?text=" + encodeURIComponent(msg);
-      window.location.href = url;
+      const btn = document.getElementById("auditBtn");
+      const loader = document.getElementById("auditLoader");
+      btn.disabled = true;
+      loader.classList.add("show");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/audit`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile: state.mobile, pin: state.pin, channelUrl }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAlert("dashAlert", data.error || "ऑडिट चलाने में दिक्कत आई।");
+          return;
+        }
+
+        const rep = data.report;
+        state.reports = [rep, ...state.reports.filter(r => r.reportId !== rep.reportId)];
+        document.getElementById("channelInput").value = "";
+        renderHistory();
+        selectReport(rep.reportId);
+        showAlert("dashAlert", "✅ आपका मुफ़्त ऑडिट तैयार है! नीचे सैंपल प्रूफ़ और मुफ़्त सैंपल PDF डाउनलोड बटन देखें।", "ok");
+      } catch {
+        showAlert("dashAlert", "स्कैन करने में समय ज़्यादा लगा या नेटवर्क टूट गया, कृपया एक बार फिर प्रयास करें।");
+      } finally {
+        btn.disabled = false;
+        loader.classList.remove("show");
+      }
+    }
+
+    async function refreshReports() {
+      hideAlert("dashAlert");
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile: state.mobile, pin: state.pin }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.reports = data.reports || [];
+          renderHistory();
+          if (state.activeReportId) {
+            selectReport(state.activeReportId);
+          }
+          showAlert("dashAlert", "स्टेटस अपडेट हो गया है।", "info");
+        }
+      } catch {
+        showAlert("dashAlert", "रिफ्रेश करने में दिक्कत आई।");
+      }
+    }
+
+    function renderHistory() {
+      const card = document.getElementById("historyCard");
+      const list = document.getElementById("historyList");
+      if (!state.reports.length) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      list.innerHTML = state.reports.map(r => {
+        const badge = r.isUnlocked
+          ? `<span class="tag tag-green">✅ अनलॉक (फुल रिपोर्ट)</span>`
+          : r.status === "pending"
+            ? `<span class="tag tag-amber">⏳ पेमेंट जांच में</span>`
+            : `<span class="tag tag-red">🔒 सैंपल मोड</span>`;
+        return `
+          <div class="history-item" onclick="selectReport('${escapeHtml(r.reportId)}')">
+            <div>
+              <div style="font-weight:800; font-size:14.5px;">${escapeHtml(r.channelName)}</div>
+              <div class="history-meta">${escapeHtml(r.createdAt)} • ID: ${escapeHtml(r.reportId)} • लिंक: ${r.summary.brokenCount} | कमेंट्स: ${r.summary.missedCount}</div>
+            </div>
+            <div>${badge}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getActiveReport() {
+      return state.reports.find(r => r.reportId === state.activeReportId) || null;
+    }
+
+    function selectReport(reportId) {
+      state.activeReportId = reportId;
+      const r = getActiveReport();
+      const card = document.getElementById("reportCard");
+      if (!r) {
+        card.classList.add("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+
+      const linksHtml = (r.brokenLinks && r.brokenLinks.length)
+        ? r.brokenLinks.map(item => `
+            <div class="proof-item">
+              <span class="tag ${item.severity.includes("पक्का") ? "tag-red" : "tag-amber"}">${escapeHtml(item.severity)}</span>
+              <div><b>वीडियो:</b> ${escapeHtml(item.videoTitle)} (${Number(item.views || 0).toLocaleString()} व्यूज़)</div>
+              <div><b>समस्या लिंक:</b> <a href="${escapeHtml(item.url)}" target="_blank" style="color:#1d4ed8;">${escapeHtml(item.url)}</a></div>
+              <div style="color:#b91c1c; font-size:12.5px;"><b>कारण:</b> ${escapeHtml(item.detail)}</div>
+            </div>
+          `).join("")
+        : `<div class="proof-item">इन वीडियो के डिस्क्रिप्शन में कोई बंद/संदिग्ध लिंक नहीं मिला।</div>`;
+
+      const commentsHtml = (r.missedComments && r.missedComments.length)
+        ? r.missedComments.map(m => `
+            <div class="proof-item">
+              <span class="tag ${m.priority.includes("HOT") ? "tag-red" : "tag-amber"}">${escapeHtml(m.priority)}</span>
+              <div><b>ग्राहक:</b> ${escapeHtml(m.author)} (${escapeHtml(m.date)})</div>
+              <div><b>कमेंट:</b> "${escapeHtml(m.comment)}"</div>
+              <div style="margin-top:4px;"><a href="${escapeHtml(m.directLink)}" target="_blank" style="color:#1d4ed8; font-weight:700;">👉 सीधा YouTube पर यही कमेंट खोलें</a></div>
+              ${r.isUnlocked ? `<div style="margin-top:6px; background:#f0fdf4; padding:7px 9px; border-radius:8px; font-size:12.5px;"><b>तैयार रिप्लाई:</b> ${escapeHtml(m.suggestedReply)}</div>` : ""}
+            </div>
+          `).join("")
+        : `<div class="proof-item">शीर्ष वीडियो में कोई बिना जवाब वाला खरीदार कमेंट नहीं मिला।</div>`;
+
+      const upiUri = `upi://pay?pa=${encodeURIComponent(r.upiId)}&pn=${encodeURIComponent("YouTube Audit Pro")}&am=${encodeURIComponent(r.price)}&cu=INR&tn=${encodeURIComponent("Report " + r.reportId)}`;
+      const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+
+      let actionArea = "";
+      if (r.isUnlocked) {
+        actionArea = `
+          <div class="unlocked-banner">
+            <h3>🎉 आपकी फुल रिपोर्ट हमेशा के लिए अनलॉक है!</h3>
+            <p>सभी ${r.summary.brokenCount} लिंक और ${r.summary.missedCount} खरीदार कमेंट्स (तैयार रिप्लाई सहित) नीचे डाउनलोड के लिए तैयार हैं।</p>
+            <div class="btn-row">
+              <button class="btn btn-green" onclick="downloadPDF(false)">📄 फुल PDF डाउनलोड</button>
+              <button class="btn btn-blue" onclick="downloadExcel()">📊 फुल Excel डाउनलोड</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const pendingNotice = r.status === "pending"
+          ? `<div class="alert alert-info show" style="text-align:left; margin-top:12px;">⏳ आपका UTR (<b>${escapeHtml(r.utr)}</b>) कन्फ़र्मेशन के लिए भेज दिया गया है। कुछ ही मिनटों में जांच पूरी होते ही नीचे <b>स्टेटस रिफ्रेश करें</b> दबाने पर फुल रिपोर्ट खुल जाएगी।</div>`
+          : "";
+        const rejectNotice = r.rejectNote
+          ? `<div class="alert alert-err show" style="text-align:left; margin-top:12px;">⚠️ ${escapeHtml(r.rejectNote)}</div>`
+          : "";
+
+        actionArea = `
+          <button class="btn btn-dark" onclick="downloadPDF(true)">
+            📥 मुफ़्त सैंपल PDF अभी डाउनलोड करें
+          </button>
+
+          <div class="pay-card">
+            <h3>पूरी क्लिकेबल Excel + फुल PDF रिपोर्ट अनलॉक करें</h3>
+            <p style="font-size:13.5px; color:#475569; margin:0 0 8px; line-height:1.5;">
+              आपके चैनल में <b>${r.summary.brokenCount} बंद/संदिग्ध लिंक</b> और <b>${r.summary.missedCount} छूटे खरीदार कमेंट्स</b> मिले हैं। इनमें से सिर्फ़ 1 ग्राहक भी जुड़ जाए तो पूरी फ़ीस कई गुना वसूल हो जाएगी।
+            </p>
+            <div class="pay-price">केवल ₹${r.price} <span style="font-size:13px; color:#16a34a; font-weight:700;">(लाइफटाइम डाउनलोड)</span></div>
+
+            <div class="qr-wrap">
+              <img src="${qrImgUrl}" alt="UPI QR Code" />
+            </div>
+
+            <div>
+              <div class="upi-chip">
+                <span>${escapeHtml(r.upiId)}</span>
+                <button class="copy-mini" onclick="copyUpi('${escapeHtml(r.upiId)}')">कॉपी</button>
+              </div>
+            </div>
+
+            <a class="btn btn-blue" href="${upiUri}" style="margin-bottom:14px;">
+              📲 सीधे UPI ऐप (PhonePe / GPay / Paytm) से ₹${r.price} पे करें
+            </a>
+
+            ${pendingNotice}
+            ${rejectNotice}
+
+            <div id="payAlert" class="alert" style="text-align:left;"></div>
+
+            <div style="text-align:left; margin-top:10px;">
+              <label for="utrInput">पेमेंट के बाद 12-अंक का UTR / रेफरेंस नंबर डालें</label>
+              <input type="text" id="utrInput" value="${escapeHtml(r.utr || "")}" placeholder="जैसे: 436512345678" />
+            </div>
+
+            <button id="claimBtn" class="btn btn-green" onclick="submitPayment('${escapeHtml(r.reportId)}')">
+              ✅ मैंने पेमेंट कर दिया — रिपोर्ट अनलॉक करें
+            </button>
+
+            <button class="btn btn-outline" style="margin-top:10px;" onclick="refreshReports()">
+              🔄 पेमेंट स्टेटस चेक / रिफ्रेश करें
+            </button>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <h2 class="card-title" style="margin-bottom:2px;">📺 ${escapeHtml(r.channelName)}</h2>
+            <div style="font-size:12.5px; color:#64748b;">रिपोर्ट ID: ${escapeHtml(r.reportId)} • तारीख: ${escapeHtml(r.createdAt)}</div>
+          </div>
+          <span class="tag ${r.isUnlocked ? "tag-green" : "tag-red"}">${r.isUnlocked ? "अनलॉक" : "सैंपल व्यू"}</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">${r.summary.videosChecked}</div>
+            <div class="stat-label">वीडियो जाँचे</div>
+          </div>
+          <div class="stat-box danger">
+            <div class="stat-num">${r.summary.brokenCount}</div>
+            <div class="stat-label">बंद/संदिग्ध लिंक</div>
+          </div>
+          <div class="stat-box danger">
+            <div class="stat-num">${r.summary.missedCount}</div>
+            <div class="stat-label">छूटे खरीदार कमेंट्स</div>
+          </div>
+        </div>
+
+        <div class="proof-box">
+          <h3>🔎 1. बंद / संदिग्ध डिस्क्रिप्शन लिंक (${r.isUnlocked ? "पूरी सूची" : "1 असली सैंपल प्रूफ़"})</h3>
+          ${linksHtml}
+        </div>
+
+        <div class="proof-box">
+          <h3>💬 2. बिना जवाब छूटे खरीदार कमेंट्स (${r.isUnlocked ? "पूरी सूची" : "2 असली सैंपल प्रूफ़"})</h3>
+          ${commentsHtml}
+        </div>
+
+        ${actionArea}
+      `;
+    }
+
+    function copyUpi(upi) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(upi).then(() => alert("UPI ID कॉपी हो गई: " + upi));
+      } else {
+        alert("UPI ID: " + upi);
+      }
+    }
+
+    async function submitPayment(reportId) {
+      hideAlert("payAlert");
+      const utr = (document.getElementById("utrInput")?.value || "").trim();
+      if (utr.length < 6) {
+        showAlert("payAlert", "कृपया सही UTR / ट्रांज़ैक्शन नंबर (कम से कम 6 अंक/अक्षर) डालें।");
+        return;
+      }
+
+      const btn = document.getElementById("claimBtn");
+      btn.disabled = true;
+      btn.textContent = "कन्फ़र्मेशन भेजा जा रहा है...";
+
+      try {
+        const res = await fetch(`${API_BASE}/api/payment-claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mobile: state.mobile, pin: state.pin, reportId, utr }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAlert("payAlert", data.error || "भेजने में दिक्कत आई।");
+          return;
+        }
+
+        const updated = data.report;
+        state.reports = state.reports.map(r => r.reportId === updated.reportId ? updated : r);
+        renderHistory();
+        selectReport(updated.reportId);
+      } catch {
+        showAlert("payAlert", "नेटवर्क समस्या, कृपया फिर प्रयास करें।");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "✅ मैंने पेमेंट कर दिया — रिपोर्ट अनलॉक करें";
+        }
+      }
+    }
+
+    function buildPdfHtml(r, isSample) {
+      const linksRows = (r.brokenLinks || []).map(item => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;"><b>${escapeHtml(item.severity)}</b></td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHtml(item.videoTitle)} (${Number(item.views || 0).toLocaleString()})</td>
+          <td style="border:1px solid #cbd5e1; padding:6px; word-break:break-all;">${escapeHtml(item.url)}<br/><small>${escapeHtml(item.detail)}</small></td>
+        </tr>
+      `).join("") || `<tr><td colspan="3" style="border:1px solid #cbd5e1; padding:8px;">कोई बंद/संदिग्ध लिंक नहीं मिला।</td></tr>`;
+
+      const commentRows = (r.missedComments || []).map(m => `
+        <tr>
+          <td style="border:1px solid #cbd5e1; padding:6px;"><b>${escapeHtml(m.priority)}</b></td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHtml(m.author)}<br/><small>${escapeHtml(m.date)}</small></td>
+          <td style="border:1px solid #cbd5e1; padding:6px;">${escapeHtml(m.comment)}<br/><small style="color:#1d4ed8;">${escapeHtml(m.directLink)}</small>${!isSample ? `<br/><i style="color:#166534;">रिप्लाई: ${escapeHtml(m.suggestedReply)}</i>` : ""}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="3" style="border:1px solid #cbd5e1; padding:8px;">कोई बिना जवाब वाला खरीदार कमेंट नहीं मिला।</td></tr>`;
+
+      const lockedFooter = isSample
+        ? `<div style="margin-top:16px; padding:12px; background:#fffbeb; border:1px solid #f59e0b; border-radius:8px; font-size:12px;">
+            <b>यह मुफ़्त सैंपल PDF है।</b> आपके चैनल में कुल <b>${r.summary.brokenCount} बंद/संदिग्ध लिंक</b> और <b>${r.summary.missedCount} छूटे खरीदार कमेंट्स</b> मिले हैं। पूरी क्लिकेबल Excel और फुल PDF अनलॉक करने के लिए वेब पेज पर UPI (${escapeHtml(r.upiId)}) से ₹${r.price} का पेमेंट करें।
+           </div>`
+        : `<div style="margin-top:16px; padding:10px; background:#f0fdf4; border:1px solid #22c55e; border-radius:8px; font-size:11.5px;">
+            ✅ यह आपकी पूरी वेरिफ़ाइड ऑडिट रिपोर्ट है। मासिक ऑटो-चेक सपोर्ट (WhatsApp): +91 7016523387
+           </div>`;
+
+      return `
+        <div style="font-family: system-ui, sans-serif; color:#0f172a; padding:16px; line-height:1.45;">
+          <div style="background:#1e3a8a; color:#ffffff; padding:16px; border-radius:10px;">
+            <h2 style="margin:0 0 4px; font-size:19px;">YouTube कमाई-नुकसान ऑडिट रिपोर्ट (${isSample ? "मुफ़्त सैंपल" : "फुल रिपोर्ट"})</h2>
+            <div style="font-size:12.5px;">चैनल: <b>${escapeHtml(r.channelName)}</b> | रिपोर्ट ID: ${escapeHtml(r.reportId)} | तारीख: ${escapeHtml(r.createdAt)}</div>
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; margin:14px 0; text-align:center;">
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:10px; background:#f8fafc;"><b style="font-size:20px;">${r.summary.videosChecked}</b><br/><small>वीडियो जाँचे</small></td>
+              <td style="border:1px solid #fecaca; padding:10px; background:#fef2f2; color:#b91c1c;"><b style="font-size:20px;">${r.summary.brokenCount}</b><br/><small>बंद/संदिग्ध लिंक</small></td>
+              <td style="border:1px solid #fecaca; padding:10px; background:#fef2f2; color:#b91c1c;"><b style="font-size:20px;">${r.summary.missedCount}</b><br/><small>छूटे खरीदार कमेंट्स</small></td>
+            </tr>
+          </table>
+
+          <h3 style="font-size:14px; color:#1e3a8a; margin:14px 0 6px;">1. बंद / संदिग्ध डिस्क्रिप्शन लिंक</h3>
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <tr style="background:#eff6ff;">
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">स्थिति</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">वीडियो व व्यूज़</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">लिंक व कारण</th>
+            </tr>
+            ${linksRows}
+          </table>
+
+          <h3 style="font-size:14px; color:#1e3a8a; margin:16px 0 6px;">2. बिना जवाब छूटे खरीदार कमेंट्स</h3>
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            <tr style="background:#eff6ff;">
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">प्राथमिकता</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">ग्राहक व तारीख</th>
+              <th style="border:1px solid #cbd5e1; padding:6px; text-align:left;">असली कमेंट व डायरेक्ट लिंक</th>
+            </tr>
+            ${commentRows}
+          </table>
+
+          ${lockedFooter}
+        </div>
+      `;
+    }
+
+    function downloadPDF(isSample) {
+      const r = getActiveReport();
+      if (!r) return;
+      const htmlStr = buildPdfHtml(r, isSample);
+      const fileName = `${isSample ? "Sample" : "Full"}_Audit_${r.reportId}.pdf`;
+
+      if (window.html2pdf) {
+        html2pdf()
+          .set({
+            margin: 8,
+            filename: fileName,
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+          })
+          .from(htmlStr)
+          .save();
+      } else {
+        const w = window.open("", "_blank");
+        if (w) {
+          w.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${fileName}</title></head><body>${htmlStr}<script>window.print();<\/script></body></html>`);
+          w.document.close();
+        }
+      }
+    }
+
+    function downloadExcel() {
+      const r = getActiveReport();
+      if (!r || !r.isUnlocked) return;
+
+      if (window.XLSX) {
+        const wb = XLSX.utils.book_new();
+        const summaryData = [
+          ["YouTube Channel Audit Report", ""],
+          ["Channel Name", r.channelName],
+          ["Report ID", r.reportId],
+          ["Audit Date", r.createdAt],
+          ["Videos Checked", r.summary.videosChecked],
+          ["Broken / Suspicious Links", r.summary.brokenCount],
+          ["Missed Buyer Comments", r.summary.missedCount],
+          ["Support WhatsApp", "+91 7016523387"],
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryData), "Summary");
+
+        const linksData = [
+          ["Status", "Video Title", "Views", "Problem Link", "Error Detail", "Video URL"],
+          ...(r.brokenLinks || []).map(i => [i.severity, i.videoTitle, i.views, i.url, i.detail, i.videoUrl]),
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(linksData), "Broken_Links");
+
+        const commentsData = [
+          ["Priority", "Video Title", "Buyer Name", "Date", "Comment", "Direct Link (&lc)", "Ready Reply", "Status"],
+          ...(r.missedComments || []).map(m => [m.priority, m.videoTitle, m.author, m.date, m.comment, m.directLink, m.suggestedReply, "Pending"]),
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(commentsData), "Missed_Buyers");
+
+        XLSX.writeFile(wb, `Full_Audit_${r.reportId}.xlsx`);
+      } else {
+        let csv = "\uFEFFPriority,Buyer Name,Date,Comment,Direct Link,Ready Reply\n";
+        (r.missedComments || []).forEach(m => {
+          const row = [m.priority, m.author, m.date, m.comment, m.directLink, m.suggestedReply]
+            .map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",");
+          csv += row + "\n";
+        });
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `Full_Audit_${r.reportId}.csv`;
+        a.click();
+      }
     }
   </script>
 </body>
